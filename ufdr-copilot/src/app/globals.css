@@ -1,0 +1,15 @@
+body {
+  min-height: 100dvh;
+  font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body:focus {
+  outline: none;
+}
+
+*:focus {
+  outline: 2px solid #5BC0BE;
+  outline-offset: 2px;
+}

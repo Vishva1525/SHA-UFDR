@@ -1,0 +1,26 @@
+version: "1.0"
+application: "UFDR Copilot"
+description: "AI-driven Forensic Investigation Portal for Government Use"
+infrastructure:
+  runtime: "Next.js (Node 20 Alpine)"
+  build: "npm run build:prod"
+  container: "docker-compose up --build"
+  ports: ["3000:3000"]
+  https_enforced: true
+security:
+  authentication: "JWT + Role-Based Access"
+  data_encryption: "AES-256 (local storage + transit)"
+  integrity: "WORM seal + Tamper alert"
+  compliance: ["ISO 27001","CERT-IN","NIST SP 800-53"]
+environment:
+  NEXT_PUBLIC_ENCRYPT_KEY: "${NEXT_PUBLIC_ENCRYPT_KEY}"
+  NEXT_PUBLIC_JWT_SECRET: "${NEXT_PUBLIC_JWT_SECRET}"
+  NEXT_PUBLIC_FORCE_HTTPS: "true"
+deployment_targets:
+  - env: "staging"
+    domain: "staging.ufdrcopilot.gov"
+  - env: "production"
+    domain: "ufdrcopilot.gov"
+maintainers:
+  - name: "Digital Forensics Division"
+    email: "security@ufdrcopilot.gov"

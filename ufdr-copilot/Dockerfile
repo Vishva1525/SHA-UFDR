@@ -1,0 +1,17 @@
+# Build & run production-ready container
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build:prod
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=builder /app/out ./out
+COPY --from=builder /app/package*.json ./
+RUN adduser -D ufdruser && chown -R ufdruser /app
+USER ufdruser
+EXPOSE 3000
+CMD ["npx", "serve", "out"]

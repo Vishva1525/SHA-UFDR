@@ -1,0 +1,27 @@
+name: Deploy UFDR Copilot
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Build project
+        run: npm run build:prod
+      - name: Docker build
+        run: docker build -t ufdr-copilot .
+      - name: Deploy to server
+        env:
+          SSH_KEY: ${{secrets.SSH_KEY}}
+          SERVER: ${{secrets.SERVER}}
+        run: |
+          echo "Deploying UFDR Copilot to ${SERVER}"
+          ssh -i $SSH_KEY ubuntu@$SERVER "docker pull ufdr-copilot && docker compose up -d"
